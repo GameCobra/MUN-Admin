@@ -39,7 +39,7 @@ namespace MUNAdmin.Controllers
                     GradientSecondaryColor = "1e40af",
                     Resolutions = new List<Resolution>
                     {
-                        new Resolution {Title = "T1", BodyText = "B1", Code = "C1"},
+                        new Resolution {Title = "Hunger Prevention", BodyText = "This resolution is designed to reduce hunger by...", Code = "GA - 001"},
                         new Resolution {Title = "T2", BodyText = "B2", Code = "C2"},
                         new Resolution {Title = "T3", BodyText = "B3", Code = "C3"},
                         new Resolution {Title = "T4", BodyText = "B4", Code = "C4"}
@@ -89,7 +89,7 @@ namespace MUNAdmin.Controllers
                     .Ammendments.Add(new Ammendment 
                         { ResolutionID = _context.MUNInstance
                             .First(x => x.MUNAccessCode == 1).CouncilInformationList
-                            .First(x => x.CouncilName == "Security").Resolutions.First(x => x.Title == "T1").Id, NewText = "11" });
+                            .First(x => x.CouncilName == "Security").Resolutions.First(x => x.Title == "Hunger Prevention").Id, NewText = "11" });
 
                 await _context.SaveChangesAsync();
             }

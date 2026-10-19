@@ -3,6 +3,10 @@
 @{
 
 }
+<script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+</script>
 
 <style>
     .council-bar {
@@ -340,23 +344,38 @@
                     @for (int j = 0; j < Model.ParticipatingDelegationCouncil.Ammendments.FindAll(x => x.ResolutionID == currentResolution.Id).Count(); j++)
                     {
                         //List ammendments
+                        <div class="bg-body-tertiary border rounded-3 p-3 mb-3">
+                            @(Model.ParticipatingDelegationCouncil.Ammendments.Where(x => x.ResolutionID == currentResolution.Id).ToList()[j])
+                        </div>
                     }
 
+                    @{
+                        int numberOfSubmitedAmmendments = Model.ParticipatingDelegationCouncil.Ammendments.Where(x => x.ResolutionID == currentResolution.Id).Count();
+                        bool maxedOutAmmendments = numberOfSubmitedAmmendments >= currentResolution.MaxAmmendmentsPerDelegaton;
+                    }
                     <div class="d-flex justify-content-between align-items-center">
-
                         <div>
                             <strong>Amendments</strong>
-                            <!--<div class="small text-secondary">@(Model.AmmendmentsOnResolutions[i].Count()) Total Amendments Submitted</div>-->
-                            <div class="small text-secondary">@(Model.ParticipatingDelegationCouncil.Ammendments.Where(x => x.ResolutionID == currentResolution.Id).Count())/@(currentResolution.MaxAmmendmentsPerDelegaton) Submited Ammendments</div>
+                            <div class="small text-secondary">@(numberOfSubmitedAmmendments)/@(currentResolution.MaxAmmendmentsPerDelegaton) Submited Ammendments</div>
                         </div>
 
-
-                        <button type="button"
-                        class="btn btn-primary"
-                        data-bs-toggle="modal"
-                        data-bs-target="#AmendmentModal">
-                            + Add Amendment
-                        </button>
+                        @if (maxedOutAmmendments)
+                        {
+                            <button type="button"
+                            class="btn btn-primary disabled"
+                            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top">
+                                + Add Amendment
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button"
+                            class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#AmendmentModal">
+                                + Add Amendment
+                            </button>
+                        }
 
                     </div>
 
