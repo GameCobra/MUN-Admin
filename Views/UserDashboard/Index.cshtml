@@ -3,10 +3,7 @@
 @{
 
 }
-<script>
-    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-</script>
+
 
 <style>
     .council-bar {
@@ -345,7 +342,7 @@
                     {
                         //List ammendments
                         <div class="bg-body-tertiary border rounded-3 p-3 mb-3">
-                            @(Model.ParticipatingDelegationCouncil.Ammendments.Where(x => x.ResolutionID == currentResolution.Id).ToList()[j])
+                            @(Model.ParticipatingDelegationCouncil.Ammendments.Where(x => x.ResolutionID == currentResolution.Id).ToList()[j].NewText)
                         </div>
                     }
 

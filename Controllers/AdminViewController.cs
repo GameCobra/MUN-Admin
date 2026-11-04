@@ -64,12 +64,16 @@ namespace MUNAdmin.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> CreateDelegation([Bind("Id,DelegationCountry,DelegationAccsesCode")] DelegationInstance delegationInstanceToCreate)
         {
-            //delegationInstanceToCreate.CouncilList = new List<DelegationCouncil>();
+            ModelState.Clear();
+            delegationInstanceToCreate.CouncilList = new List<DelegationCouncil>();
+
+            TryValidateModel(delegationInstanceToCreate);
             if (ModelState.IsValid)
             {
                 MUNInstance ownedMUNInstance = await _userServices.GetMUNFromClaimOrDefault(User)!;
                 ownedMUNInstance.DelegationList.Add(delegationInstanceToCreate);
                 await _context.SaveChangesAsync();
+                Debug.WriteLine(ModelState.ToJson());
                 return RedirectToAction(nameof(ViewDelegations));
             }
             //ModelState.AddModelError() -- Add error at somepoint
@@ -77,11 +81,15 @@ namespace MUNAdmin.Controllers
             return View(delegationInstanceToCreate);
         }
 
-        [HttpGet]
+        [HttpPost]
         [Authorize(Policy = "AdminOnly")]
-        public IActionResult ViewCouncilList()
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteDelegation(int id)
         {
-            return View();
+            MUNInstance ownedMUNInstance = await _userServices.GetMUNFromClaimOrDefault(User)!;
+            ownedMUNInstance.DelegationList.RemoveAll(x => x.Id == id);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(ViewDelegations));
         }
     }
 }
