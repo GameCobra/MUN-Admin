@@ -7,7 +7,34 @@
 </head>
 
 <style>
-    
+    .largePannel {
+        border-radius: 12px;
+        border-width: 1px;
+    }
+
+    .list-group-item {
+        background-color: transparent;
+    }
+
+    .card-subtitle {
+        color: #718096;
+        font-size: smaller;
+    }
+
+    .small-card .card-subtitle {
+        font-size: x-small;
+    }
+
+    .card-title {
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    .small-card .card-title {
+        font-size: small;
+        font-weight: bold;
+    }
+
 </style>
 
 <body>
@@ -18,9 +45,9 @@
             <div class="col-12">
 
                 <!-- HEADER CARD -->
-                <div class="card">
+                <div class="card largePannel header-card">
                     <div class="card-body">
-                        <h5 class="card-title">MUN NAME</h5>
+                        <h4 class="card-title">MUN NAME</h4>
                         <p class="card-subtitle">Administrator Dashboard</p>
                     </div>
                 </div>
@@ -35,17 +62,17 @@
             <div class="col-md-8">
 
                 <!-- "COUNCIL CARD" ON LEFT SIDE -->
-                <div class="card mb-3">
+                <div class="card mb-3 largePannel">
 
                     <ul class="list-group list-group-flush">
 
                         <!-- HEADING OF THE CARD -->
                         <li class="list-group-item d-flex justify-content-between align-items-center w-100">
                             <div>
-                                <h5 class="card-title"> Counciles</h5>
-                                <p class="card-subtitle">View and edit counciles</p>
+                                <h5 class="card-title">Councils</h5>
+                                <p class="card-subtitle">View and edit councils</p>
                             </div>
-                            <button type="button" class="btn btn-outline-primary">Manage Counciles</button>
+                            <button type="button" class="btn btn-outline-primary">Add council</button>
                         </li>
 
                         <!-- CONTENT OF THE CARD -->
@@ -54,9 +81,18 @@
 
                                 <!-- PLACEHOLDER RESOLUTION CARD -->
                                 <div class="col-4">
-                                    <div class="card">
-                                        <div class="card-title">Security Council</div>
-                                        <div class="card-subtitle">15 delegations - 4 resolutions</div>
+                                    <div class="card small-card">
+                                        <div class="px-2 py-3">
+                                            <div>
+                                                <div class="d-flex align-items-center mb-1">
+                                                    <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#eb4034"></span>
+                                                    <div class="card-title">Security Council</div>
+                                                </div>
+                                                <p class="card-subtitle">15 delegations - 1 Resolution</p>
+                                            </div>
+                                            <div class="position-absolute top-0 end-0">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -67,7 +103,7 @@
                 </div>
 
                 <!-- "RESOLUTION CARD" ON THE LEFT -->
-                <div class="card mb-3">
+                <div class="card mb-3 largePannel">
                     <ul class="list-group list-group-flush">
 
                         <!-- HEADING OF THE CARD -->
@@ -85,7 +121,7 @@
                                 <!-- PLACEHOLDER RESOLUTION -->
                                 <div class="col-4">
                                     <div class="card">
-                                        <h5 class="card-title">Hunger prevention</h5>
+                                        <div class="card-title">Hunger prevention</div>
                                         <p class="card-subtitle">1 ammendment submitted</p>
                                     </div>
                                 </div>
@@ -97,7 +133,7 @@
                 </div>
 
                 <!-- "DELEGATION CARD" ON LEFT SIDE -->
-                <div class="card mb-3">
+                <div class="card mb-3 largePannel">
                     <ul class="list-group list-group-flush">
 
                         <!-- HEADING OF THE CARD -->
@@ -116,7 +152,7 @@
 
             <!-- CARDS ON THE RIGHT SIDE s-->
             <div class="col-md-4">
-                <div class="card">
+                <div class="card largePannel">
                     <ul class="list-group list-group-flush">
 
                         <!-- HEADING OF THE RIGHT CARD -->
