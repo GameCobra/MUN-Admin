@@ -7,6 +7,7 @@
 </head>
 
 <style>
+
     .largePannel {
         border-radius: 12px;
         border-width: 1px;
@@ -35,9 +36,19 @@
         font-weight: bold;
     }
 
+    .small-card:hover {
+        border-color:#aaa5ff; 
+        box-shadow:0 3px 12px #3d32c410; 
+    }
+    .small-card.selected {
+        border-color:#4b42ff; 
+        border-width: 2px;
+    }
+
 </style>
 
 <body>
+
     <div class="grid py-4 px-2 col-lg-10 offset-lg-1 container-fluid">
 
         <!-- TOP ROW - HEADER -->
@@ -58,13 +69,16 @@
         <!-- SECOND ROW - INFO -->
         <div class="row py-2">
 
-            <!-- BOXS in SECOND ROW -->
+            <!-- LEFT SIDE SECOND ROW -->
             <div class="col-md-8">
+
+
+
 
                 <!-- "COUNCIL CARD" ON LEFT SIDE -->
                 <div class="card mb-3 largePannel">
 
-                    <ul class="list-group list-group-flush">
+                    <ul id="CouncilListElement" class="list-group list-group-flush">
 
                         <!-- HEADING OF THE CARD -->
                         <li class="list-group-item d-flex justify-content-between align-items-center w-100">
@@ -72,7 +86,11 @@
                                 <h5 class="card-title">Councils</h5>
                                 <p class="card-subtitle">View and edit councils</p>
                             </div>
-                            <button type="button" class="btn btn-outline-primary">Add council</button>
+
+                            <div>
+                                <button id="CouncilSettingsDropdownButton" type="button" class="btn btn-outline-primary align-items-center"><img src="pencil.svg" width="20" height="20"> </button>
+                                <button type="button" class="btn btn-outline-primary">Add council</button>
+                            </div>
                         </li>
 
                         <!-- CONTENT OF THE CARD -->
@@ -81,26 +99,26 @@
 
                                 <!-- PLACEHOLDER RESOLUTION CARD -->
                                 <div class="col-4">
-                                    <div class="card small-card">
-                                        <div class="px-2 py-3">
-                                            <div>
-                                                <div class="d-flex align-items-center mb-1">
-                                                    <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#eb4034"></span>
-                                                    <div class="card-title">Security Council</div>
-                                                </div>
-                                                <p class="card-subtitle">15 delegations - 1 Resolution</p>
-                                            </div>
-                                            <div class="position-absolute top-0 end-0">
-                                            </div>
+                                    <div class="card small-card px-2 py-3">
+                                        <div class="d-flex align-items-center mb-1">
+                                            <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#eb4034"></span>
+                                            <div class="card-title">Security Council</div>
                                         </div>
+                                        <p class="card-subtitle">15 delegations - 1 Resolution</p>
                                     </div>
                                 </div>
 
                             </div>
                         </li>
-
+                        <li id="CouncilSettingsDropdown" class="list-group-item">
+                            Implement with C#
+                        </li>
                     </ul>
                 </div>
+
+
+
+
 
                 <!-- "RESOLUTION CARD" ON THE LEFT -->
                 <div class="card mb-3 largePannel">
@@ -112,6 +130,7 @@
                                 <h5 class="card-title">Resolutions</h5>
                                 <p class="card-subtitle">Add and modify resolutions</p>
                             </div>
+                            <button type="button" class="btn btn-outline-primary">Add Resolution</button>
                         </li>
 
                         <!-- CONTENT OF THE CARD-->
@@ -120,8 +139,12 @@
 
                                 <!-- PLACEHOLDER RESOLUTION -->
                                 <div class="col-4">
-                                    <div class="card">
-                                        <div class="card-title">Hunger prevention</div>
+                                    <div class="card small-card px-2 py-3">
+
+                                        <div class="mb-1">
+                                            <div class="card-title">Hunger prevention</div>
+                                        </div>
+
                                         <p class="card-subtitle">1 ammendment submitted</p>
                                     </div>
                                 </div>
@@ -132,6 +155,10 @@
                     </ul>
                 </div>
 
+
+
+
+
                 <!-- "DELEGATION CARD" ON LEFT SIDE -->
                 <div class="card mb-3 largePannel">
                     <ul class="list-group list-group-flush">
@@ -139,7 +166,7 @@
                         <!-- HEADING OF THE CARD -->
                         <li class="list-group-item d-flex justify-content-between align-items-center w-100">
                             <div>
-                                <h5 class="card-title">Delegation</h5>
+                                <h5 class="card-title">Delegations</h5>
                                 <p class="card-subtitle">View and edit delegations</p>
                             </div>
                             <button type="button" class="btn btn-outline-primary">Add Delegation</button>
@@ -149,6 +176,10 @@
                 </div>
 
             </div>
+
+
+
+
 
             <!-- CARDS ON THE RIGHT SIDE s-->
             <div class="col-md-4">
@@ -238,4 +269,24 @@
         </div>
     </div>
 
+
+    <script>
+        const councilSettingsDropdown = document.getElementById("CouncilSettingsDropdown");
+        councilSettingsDropdown.remove();
+
+        const councilSettingsDropdownButton = document.getElementById("CouncilSettingsDropdownButton");
+        councilSettingsDropdownButton.addEventListener("click", ToggleCouncilSettingsDropdown);
+
+        function ToggleCouncilSettingsDropdown()
+        {
+            if (document.getElementById("CouncilSettingsDropdown") == null)
+            {
+                document.getElementById("CouncilListElement").appendChild(councilSettingsDropdown);
+            }
+            else
+            {
+                councilSettingsDropdown.remove();
+            }
+        }
+    </script>
 </body>
