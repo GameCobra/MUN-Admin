@@ -43,6 +43,11 @@
     .small-card.selected {
         border-color:#4b42ff; 
         border-width: 2px;
+        
+    }
+
+    .small-card .badge {
+        font-size: x-small;
     }
 
 </style>
@@ -58,8 +63,24 @@
                 <!-- HEADER CARD -->
                 <div class="card largePannel header-card">
                     <div class="card-body">
-                        <h4 class="card-title">MUN NAME</h4>
-                        <p class="card-subtitle">Administrator Dashboard</p>
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <div>
+                                <div class="d-flex align-items-center">
+                                    <h4 class="card-title">MUN NAME</h4>
+                                    <div class="align-items-center badge bg-primary rounded-pill mx-2">
+                                        <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#2caa20"></span>
+                                        In Session
+                                    </div>
+                                </div>
+                                <p class="card-subtitle">Administrator Dashboard</p>
+                            </div>
+                            <div class="align-items-center">
+                                <button type="button" class="btn btn-outline-primary" style="border-radius: 30px;">
+                                    Toggle Session Status
+                                </button>
+                            </div>
+                        </div>
+                        
                     </div>
                 </div>
 
@@ -87,8 +108,8 @@
                                 <p class="card-subtitle">View and edit councils</p>
                             </div>
 
-                            <div>
-                                <button id="CouncilSettingsDropdownButton" type="button" class="btn btn-outline-primary align-items-center"><img src="pencil.svg" width="20" height="20"> </button>
+                            <div class="d-flex">
+                                <button id="CouncilSettingsDropdownButton" type="button" class="btn btn-outline-primary align-items-center mx-2"><img src="pencil.svg" width="20" height="20"></button>
                                 <button type="button" class="btn btn-outline-primary">Add council</button>
                             </div>
                         </li>
@@ -99,8 +120,11 @@
 
                                 <!-- PLACEHOLDER RESOLUTION CARD -->
                                 <div class="col-4">
-                                    <div class="card small-card px-2 py-3">
-                                        <div class="d-flex align-items-center mb-1">
+                                    <div class="card small-card px-3 py-3">
+                                        
+                                        <div class="align-items-center badge bg-primary rounded-pill align-self-start">SEC</div>
+                                        
+                                        <div class="d-flex align-items-center mb-2 border-bottom">
                                             <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#eb4034"></span>
                                             <div class="card-title">Security Council</div>
                                         </div>
@@ -122,7 +146,7 @@
 
                 <!-- "RESOLUTION CARD" ON THE LEFT -->
                 <div class="card mb-3 largePannel">
-                    <ul class="list-group list-group-flush">
+                    <ul id="ResolutionListElement" class="list-group list-group-flush">
 
                         <!-- HEADING OF THE CARD -->
                         <li class="list-group-item d-flex justify-content-between align-items-center w-100">
@@ -130,7 +154,10 @@
                                 <h5 class="card-title">Resolutions</h5>
                                 <p class="card-subtitle">Add and modify resolutions</p>
                             </div>
-                            <button type="button" class="btn btn-outline-primary">Add Resolution</button>
+                            <div class="d-flex">
+                                <button id="ResolutionSettingsDropdownButton" type="button" class="btn btn-outline-primary align-items-center mx-2"><img src="pencil.svg" width="20" height="20"></button>
+                                <button type="button" class="btn btn-outline-primary">Add Resolution</button>
+                            </div>
                         </li>
 
                         <!-- CONTENT OF THE CARD-->
@@ -141,7 +168,9 @@
                                 <div class="col-4">
                                     <div class="card small-card px-2 py-3">
 
-                                        <div class="mb-1">
+                                        <div class="align-items-center badge bg-primary rounded-pill align-self-start">SEC - 101</div>
+
+                                        <div class="mb-2 border-bottom">
                                             <div class="card-title">Hunger prevention</div>
                                         </div>
 
@@ -150,6 +179,9 @@
                                 </div>
 
                             </div>
+                        </li>
+                        <li id="ResolutionSettingsDropdown" class="list-group-item">
+                            Implement with C#
                         </li>
 
                     </ul>
@@ -171,8 +203,29 @@
                             </div>
                             <button type="button" class="btn btn-outline-primary">Add Delegation</button>
                         </li>
-
                     </ul>
+                    <div class="row g-0">
+                        <div class="col-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item py-2">
+                                    A
+                                </li>
+                                <li class="list-group-item py-2">
+                                    B
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-6 border-start">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item py-2">
+                                    A
+                                </li>
+                                <li class="list-group-item py-2">
+                                    B
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -273,9 +326,13 @@
     <script>
         const councilSettingsDropdown = document.getElementById("CouncilSettingsDropdown");
         councilSettingsDropdown.remove();
+        const resolutionSettingsDropdown = document.getElementById("ResolutionSettingsDropdown");
+        resolutionSettingsDropdown.remove();
 
         const councilSettingsDropdownButton = document.getElementById("CouncilSettingsDropdownButton");
         councilSettingsDropdownButton.addEventListener("click", ToggleCouncilSettingsDropdown);
+        const resolutionSettingsDropdownButton = document.getElementById("ResolutionSettingsDropdownButton");
+        resolutionSettingsDropdownButton.addEventListener("click", ToggleResolutionSettingsDropdown);
 
         function ToggleCouncilSettingsDropdown()
         {
@@ -286,6 +343,18 @@
             else
             {
                 councilSettingsDropdown.remove();
+            }
+        }
+
+        function ToggleResolutionSettingsDropdown()
+        {
+            if (document.getElementById("ResolutionSettingsDropdown") == null)
+            {
+                document.getElementById("ResolutionListElement").appendChild(resolutionSettingsDropdown);
+            }
+            else
+            {
+                resolutionSettingsDropdown.remove();
             }
         }
     </script>
