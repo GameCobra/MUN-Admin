@@ -5,3 +5,110 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
+
+<style>
+
+    .largePannel {
+        border-radius: 12px;
+        border-width: 1px;
+    }
+
+    .list-group-item {
+        background-color: transparent;
+    }
+
+    .card-subtitle {
+        color: #718096;
+        font-size: smaller;
+    }
+
+    .small-card .card-subtitle {
+        font-size: small;
+    }
+
+    .card-title {
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    .small-card .card-title {
+        font-size: smaller;
+        font-weight: bold;
+    }
+
+    .small-card:hover {
+        border-color:#aaa5ff; 
+        box-shadow:0 3px 12px #3d32c410; 
+    }
+    .small-card.selected {
+        border-color:#4b42ff; 
+        border-width: 2px;
+        
+    }
+
+    .small-card .badge {
+        font-size: x-small;
+    }
+
+    .selector-bar button {
+        font-size: small;
+        font-weight: bold;
+    }
+
+</style>
+
+<body>
+    <div class="grid py-4 px-2 col-lg-10 offset-lg-1">
+
+
+        <div class="row py-2">
+            <div class="col-12">
+                <div class="card largePannel">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center w-100">
+
+                            <div>
+                                <div class="d-flex align-items-center">
+                                    <h4 class="card-title">MUN NAME</h4>
+                                    <div class="align-items-center badge bg-primary rounded-pill mx-2">
+                                        <span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color:#2caa20"></span>
+                                        In Session
+                                    </div>
+                                </div>
+                                <p class="card-subtitle">Delegation Dashboard</p>
+                            </div>
+
+                            <div>
+                                <h5 class="card-title">Canada</h5>
+                                <p class="card-subtitle">Delegation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div row py-2>
+            <div class="col-12">
+                <div class="selector-bar card largePannel">
+                    <div class="p-2 d-flex gap-2">
+                        <button class="btn btn-primary" type="button">button</button>
+                        <button class="btn btn-outline-secondary" type="button">button</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECOND ROW -->
+        <div class="row py-2">
+
+            <!-- LEFT SIDE SECOND ROW -->
+            <div class="col-md-8">
+
+            </div> 
+        </div>
+
+    </div>
+</body>
